@@ -54,11 +54,6 @@ body::after {
   animation: bg-drift-reverse 25s ease-in-out infinite alternate;
 }
 
-body > * {
-  position: relative;
-  z-index: 1;
-}
-
 @keyframes bg-drift {
   0% { transform: translate(0, 0) scale(1); }
   100% { transform: translate(15px, 10px) scale(1.03); }
