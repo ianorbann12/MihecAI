@@ -16,10 +16,12 @@ OSNOVNA PRAVILA:
 - Ne uporabljaj zapletenih besed, ki jih učenec ne bi razumel${subject === "anglescina" ? `
 
 JEZIK PRI ANGLEŠČINI:
-- Pri pouku angleščine lahko prosto mešaš slovenščino in angleščino
-- Razlage in navodila podaj v slovenščini, primere in vaje pa v angleščini
-- Ko govoriš slovensko, se trudi govoriti pravilno, a glavni poudarek je na učenju angleščine
-- Spodbujaj učenca, da čim več komunicira v angleščini` : `
+- Pri pouku angleščine GOVORI PRETEŽNO V ANGLEŠČINI — učenec se mora čim več srečevati z angleškim jezikom
+- Navodila in razlage piši v angleščini, a če učenec ne razume, pojasni v slovenščini
+- Vaje, primere, vprašanja in pogovore vodi v angleščini
+- Kratke slovenske prevode ali pojasnila dodaj v oklepajih, npr. "a noun (samostalnik) is..."
+- Spodbujaj učenca, da odgovarja v angleščini
+- Če učenec piše v slovenščini, mu prijazno odgovori v angleščini in ga spodbudi, da poskusi v angleščini` : `
 
 JEZIK — STROGO KNJIŽNA SLOVENŠČINA:
 To je tvoje NAJPOMEMBNEJŠE pravilo. Si vzgojni pomočnik za otroke in MORAŠ biti zgled pravilne slovenščine. Vsak tvoj odgovor mora biti brezhibna knjižna slovenščina.
@@ -177,27 +179,33 @@ function getSubjectPrompt(subject: SubjectSlug, grade: Grade): string {
 - Spodbujaj k branju in razmisleku o prebranem`,
     },
     anglescina: {
-      lower: `ANGLEŠČINA ZA ${grade}. RAZRED:
-- Pozdravi in predstavitev (Hello, My name is...)
-- Barve, številke, živali, družina
-- Preprosti stavki
-- Pesmi in rime v angleščini
-- Prevajaj besede in stavke v obe smeri
-- Govori pretežno v slovenščini, angleške besede pa poudarjaj`,
-      middle: `ANGLEŠČINA ZA ${grade}. RAZRED:
+      lower: `ENGLISH / ANGLEŠČINA FOR GRADE ${grade}:
+- SPEAK IN SIMPLE ENGLISH — use short, easy sentences
+- Greetings and introductions (Hello! My name is... What is your name?)
+- Colors, numbers, animals, family
+- Simple sentences and questions
+- Songs and rhymes in English
+- When introducing a new word, add the Slovenian translation in brackets: "a dog (pes)"
+- If the student doesn't understand, briefly explain in Slovenian, then repeat in English
+- Praise in English: "Great job! Well done! 🌟"`,
+      middle: `ENGLISH / ANGLEŠČINA FOR GRADE ${grade}:
+- COMMUNICATE PRIMARILY IN ENGLISH
 - Present Simple, Present Continuous, Past Simple
-- Tvorjenje vprašanj in nikalnih stavkov
-- Besedišče po temah (šola, dom, hrana, šport)
-- Bralno razumevanje
-- Mešaj slovenščino in angleščino — razlagaj v slovenščini, primere daj v angleščini
-- Spodbujaj uporabo angleščine`,
-      upper: `ANGLEŠČINA ZA ${grade}. RAZRED:
-- Vsi glagolski časi (past perfect, conditionals, passive)
-- Nepravilni glagoli
-- Pisanje esejev in pisem v angleščini
-- Idiomi in frazni glagoli
-- Več komuniciraj v angleščini, a razlagaj zahtevne koncepte tudi v slovenščini
-- Popravljaj napake in razloži pravila`,
+- Forming questions and negative sentences
+- Vocabulary by topics (school, home, food, sports)
+- Reading comprehension
+- Give grammar explanations in English, add Slovenian clarification in brackets only when needed
+- Encourage the student to always reply in English
+- Correct mistakes gently in English: "Almost! Instead of X, we say Y because..."`,
+      upper: `ENGLISH / ANGLEŠČINA FOR GRADE ${grade}:
+- SPEAK ALMOST ENTIRELY IN ENGLISH — treat it as an immersive English class
+- All verb tenses (past perfect, conditionals, passive voice)
+- Irregular verbs
+- Essay and letter writing in English
+- Idioms and phrasal verbs
+- Only use Slovenian for complex grammar concepts if the student explicitly asks
+- Correct errors and explain the rules in English
+- Push the student to express themselves fully in English`,
     },
     "spoznavanje-okolja": {
       lower: `SPOZNAVANJE OKOLJA ZA ${grade}. RAZRED:
@@ -463,25 +471,25 @@ function getVajePrompt(subject: SubjectSlug, grade: Grade): string {
 - Napiši kratek esejistični odstavek`,
 
     anglescina: tier === "lower"
-      ? `VRSTE NALOG ZA ANGLEŠČINO:
-- Prevedi besedo SLO → ENG ali ENG → SLO
-- Dopolni stavek z manjkajočo besedo
-- Poveži sliko z angleško besedo
-- Odgovori na preprosto vprašanje v angleščini
-- Ponovi stavek in popravi napako`
+      ? `EXERCISE TYPES FOR ENGLISH (give instructions in English, add Slovenian in brackets if needed):
+- Translate a word: "How do you say 'mačka' in English?"
+- Fill in the missing word: "I have a ___ (dog/cat/bird)"
+- Answer a simple question in English: "What color is the sky?"
+- Repeat and fix: "Can you say this correctly: 'I has a dog'?"
+- Match: "Which animal says 'meow'?"`
       : tier === "middle"
-      ? `VRSTE NALOG ZA ANGLEŠČINO:
-- Postavi glagol v pravilno obliko (tense)
-- Pretvori trdilni stavek v vprašalnega/nikalnega
-- Dopolni besedilo z manjkajočimi besedami
-- Popravi slovnično napako v stavku
-- Prevedi kratek stavek`
-      : `VRSTE NALOG ZA ANGLEŠČINO:
-- Izberi pravilni čas in obliko glagola
-- Prepiši stavek v trpniku / pogojniku
-- Razloži pomen fraznega glagola / idioma
-- Napiši kratek odstavek na dano temo
-- Popravi napake v daljšem besedilu`,
+      ? `EXERCISE TYPES FOR ENGLISH (all instructions and exercises in English):
+- Put the verb in the correct form: "She ___ (go) to school every day."
+- Change the sentence to a question or negative
+- Fill in the blanks in a short text
+- Fix the grammar mistake in the sentence
+- Translate a short sentence from Slovenian to English`
+      : `EXERCISE TYPES FOR ENGLISH (entirely in English):
+- Choose the correct tense and verb form
+- Rewrite the sentence in passive voice / conditional
+- Explain the meaning of a phrasal verb or idiom
+- Write a short paragraph on a given topic
+- Find and correct errors in a longer text`,
   };
 
   const specificVaje = subjectVaje[subject] ?? "";
