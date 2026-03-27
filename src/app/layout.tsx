@@ -14,12 +14,19 @@ export const metadata: Metadata = {
     type: "website",
     locale: "sl_SI",
   },
+  appleWebApp: {
+    capable: true,
+    title: "MihecAI",
+    statusBarStyle: "default",
+  },
 };
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: "cover" as const,
+  themeColor: "#6366f1",
 };
 
 export default function RootLayout({
