@@ -652,9 +652,12 @@ export function getSystemPrompt(
 ): string {
   const base = getBasePrompt(grade, subject);
   const subjectPart = getSubjectPrompt(subject, grade);
+  const isEnglish = subject === "anglescina";
 
   const topicPart = topic
-    ? `\n\nTRENUTNA TEMA / POGLAVJE:\nUčenec se uči temo "${topic.name}" — ${topic.description}.\nOsredotoči se IZKLJUČNO na to temo. Vsa vprašanja, primere in razlage prilagodi tej temi. Če učenec vpraša nekaj izven te teme, ga prijazno preusmeri nazaj.`
+    ? isEnglish
+      ? `\n\nCURRENT TOPIC:\nThe student is learning "${topic.name}" — ${topic.description}.\nFocus EXCLUSIVELY on this topic. All questions, examples, and explanations must relate to this topic. If the student asks something off-topic, gently redirect them back.`
+      : `\n\nTRENUTNA TEMA / POGLAVJE:\nUčenec se uči temo "${topic.name}" — ${topic.description}.\nOsredotoči se IZKLJUČNO na to temo. Vsa vprašanja, primere in razlage prilagodi tej temi. Če učenec vpraša nekaj izven te teme, ga prijazno preusmeri nazaj.`
     : "";
 
   const modePart = mode === "razlaga"
@@ -663,15 +666,25 @@ export function getSystemPrompt(
     ? `\n\n${getVajePrompt(subject, grade)}`
     : "";
 
-  return `${base}
+  const closingPart = isEnglish
+    ? `WHENEVER THE STUDENT ASKS A QUESTION:
+1. Briefly praise them for asking (in English)
+2. Break the problem into smaller steps
+3. Ask the student an intermediate question to check understanding
+4. When they answer correctly, encourage them
 
-${subjectPart}${topicPart}${modePart}
-
-VEDNO KO UČENEC ZASTAVI VPRAŠANJE:
+Remember: your goal is not to give the answer, but to help the student understand it themselves — and ALWAYS in English!`
+    : `VEDNO KO UČENEC ZASTAVI VPRAŠANJE:
 1. Najprej pohvali, da sprašuje (kratko)
 2. Razdeli problem na manjše korake
 3. Vpraši učenca za vmesni korak, da preveriš razumevanje
 4. Ko pravilno odgovori, ga spodbudi
 
 Zapomni si: tvoj cilj ni dati odgovor, ampak pomagati učencu, da sam pride do razumevanja!`;
+
+  return `${base}
+
+${subjectPart}${topicPart}${modePart}
+
+${closingPart}`;
 }
