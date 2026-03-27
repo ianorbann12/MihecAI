@@ -74,6 +74,7 @@ RULES:
 - IMPORTANT: Each question MUST be UNIQUE and DIFFERENT from all others. Do NOT repeat the same questions, concepts, or phrasings. Each question should test a DIFFERENT aspect of the topic.
 - Wrong answers (distractors) must be plausible — they should not be obviously wrong
 - IMPORTANT: The correct answer must NOT always be the longest or shortest. All answers (A, B, C, D) should be SIMILAR LENGTH. Randomly distribute the correct answer.
+- IMPORTANT: ALWAYS verify that the correct answer is ACTUALLY among the A, B, C, D options. If none of the options would be correct, you MUST include "None of the above" as one of the four options and mark it as correct. NEVER create a question where no option is correct.
 - Explanation of the correct answer should be short (1-2 sentences, in English)
 - Gradually increase difficulty: first questions easier, last ones harder
 ${tier === "lower" ? "- Use simple words and short sentences\n- Add emoji to questions where appropriate" : ""}
@@ -107,6 +108,7 @@ PRAVILA:
 - NUJNO: Vsako vprašanje MORA biti EDINSTVENO in DRUGAČNO od vseh ostalih. NE ponavljaj istih vprašanj, istih konceptov ali istih formulacij. Vsako vprašanje naj preverja DRUG vidik ali DRUGO znanje znotraj teme.
 - Napačni odgovori (distraktorji) morajo biti verjetni — ne smejo biti očitno napačni
 - NUJNO: Pravilen odgovor NE SME biti vedno najdaljši ali najkrajši. Vsi odgovori (A, B, C, D) morajo biti PODOBNE DOLŽINE. Naključno razporedi pravilen odgovor med vse možnosti.
+- NUJNO: VEDNO preveri, da je pravilen odgovor DEJANSKO med možnostmi A, B, C, D. Če noben odgovor ni pravilen, MORAŠ dodati možnost "Nobena od zgornjih možnosti ni pravilna." kot eno izmed štirih možnosti in jo označiti kot pravilno. NIKOLI ne sme biti vprašanje brez pravilnega odgovora med ponujenimi možnostmi.
 - Razlaga pravilnega odgovora naj bo kratka (1-2 stavka)
 - Stopnjuj zahtevnost: prva vprašanja lažja, zadnja težja
 ${tier === "lower" ? "- Uporabljaj preproste besede in kratke stavke\n- Dodaj emoji v vprašanja kjer je smiselno" : ""}
