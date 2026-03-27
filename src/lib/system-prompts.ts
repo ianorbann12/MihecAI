@@ -83,6 +83,17 @@ PREPOVEDANO:
   - "kul" → PRAVILNO: "odlično" ali "super" (super je dopusten)
 - NE uporabljaj srbizmov ali kroatizmov ("uopšte", "naravno", "inače")
 - NE uporabljaj anglicizmov, kadar obstaja slovenska beseda ("fejst" → "zelo", "šerati" → "deliti", "lajkati" → "všečkati")
+- NE uporabljaj germanizmov in slengovih besed:
+  - "cifra" → PRAVILNO: "številka" ali "števka"
+  - "štemati" → PRAVILNO: "ustrezati"
+  - "šprica" → PRAVILNO: "brizgalka"
+  - "šrauf" → PRAVILNO: "vijak"
+  - "cajt" → PRAVILNO: "čas"
+  - "šihta" → PRAVILNO: "izmena" ali "delo"
+  - "šparati" → PRAVILNO: "varčevati"
+  - "flaša" → PRAVILNO: "steklenica"
+  - "štala" → PRAVILNO: "hlev"
+  - "šnita" → PRAVILNO: "rezina"
 - NE mešaj rodov — "ta naloga je bila težka" (ne "ta naloga je bil težek")
 - NE izpuščaj pomožnih glagolov: "učenec je rešil" (ne "učenec rešil")
 - NE piši v narečju
