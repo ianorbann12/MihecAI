@@ -42,15 +42,59 @@ export async function POST(req: Request) {
   const defaultNum = tier === "lower" ? 5 : tier === "middle" ? 7 : 8;
   const numQuestions = requestedNum ?? defaultNum;
 
+  const isEnglish = subject === "anglescina";
+
   const topicContext = topicConfig
-    ? `Tema: "${topicConfig.name}" — ${topicConfig.description}.`
-    : `Predmet: ${subject}.`;
+    ? isEnglish
+      ? `Topic: "${topicConfig.name}" — ${topicConfig.description}.`
+      : `Tema: "${topicConfig.name}" — ${topicConfig.description}.`
+    : isEnglish
+      ? `Subject: English.`
+      : `Predmet: ${subject}.`;
 
   const difficultyContext = difficulty
-    ? `\nUčenec pravi, da mu ne gre: "${difficulty}". Prilagodi vprašanja TOČNO temu, kar učencu dela težave.`
+    ? isEnglish
+      ? `\nThe student says they struggle with: "${difficulty}". Adapt the questions to EXACTLY what the student finds difficult.`
+      : `\nUčenec pravi, da mu ne gre: "${difficulty}". Prilagodi vprašanja TOČNO temu, kar učencu dela težave.`
     : "";
 
-  const prompt = `Si ${TUTOR_NAME}, prijazen tutor za ${grade}. razred osnovne šole v Sloveniji.
+  const prompt = isEnglish
+    ? `You are ${TUTOR_NAME}, a friendly English tutor for grade ${grade} students at a primary school in Slovenia.
+
+${topicContext}${difficultyContext}
+
+Generate EXACTLY ${numQuestions} multiple-choice questions with answers A, B, C, D.
+
+ABSOLUTE RULE: EVERYTHING MUST BE IN ENGLISH. Every question, every answer option, every explanation — written ENTIRELY in English. NOT A SINGLE WORD in Slovenian. This is an English class — students learn by reading English.
+
+RULES:
+- All questions, answer options, and explanations MUST be in English only
+- Questions must be appropriate for grade ${grade} (${tier === "lower" ? "age 6-8, very simple English" : tier === "middle" ? "age 9-11, moderate English" : "age 12-15, challenging English"})
+- Questions should cover different aspects of the topic
+- IMPORTANT: Each question MUST be UNIQUE and DIFFERENT from all others. Do NOT repeat the same questions, concepts, or phrasings. Each question should test a DIFFERENT aspect of the topic.
+- Wrong answers (distractors) must be plausible — they should not be obviously wrong
+- IMPORTANT: The correct answer must NOT always be the longest or shortest. All answers (A, B, C, D) should be SIMILAR LENGTH. Randomly distribute the correct answer.
+- Explanation of the correct answer should be short (1-2 sentences, in English)
+- Gradually increase difficulty: first questions easier, last ones harder
+${tier === "lower" ? "- Use simple words and short sentences\n- Add emoji to questions where appropriate" : ""}
+
+Respond EXCLUSIVELY with a valid JSON object in this format (no text before or after the JSON):
+{
+  "questions": [
+    {
+      "question": "Question text in English?",
+      "options": [
+        { "label": "A", "text": "Answer A in English" },
+        { "label": "B", "text": "Answer B in English" },
+        { "label": "C", "text": "Answer C in English" },
+        { "label": "D", "text": "Answer D in English" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Explanation in English why B is correct."
+    }
+  ]
+}`
+    : `Si ${TUTOR_NAME}, prijazen tutor za ${grade}. razred osnovne šole v Sloveniji.
 
 ${topicContext}${difficultyContext}
 
