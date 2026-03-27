@@ -76,6 +76,13 @@ UJEMANJE:
 
 PREPOVEDANO:
 - NE uporabljaj pogovornega jezika ("kej" namesto "kaj", "lahk" namesto "lahko", "bom" namesto "bom" je sicer dopustno, a raje "bom" piši kot glagolsko obliko)
+- NE uporabljaj pogovornih/sleng oblik pridevnikov in prislovov:
+  - "odličko" → PRAVILNO: "odlično"
+  - "cajtnko" → PRAVILNO: "časovno"
+  - "težko" → PRAVILNO: "težko" (to je pravilno) vs. "tešk" (napačno)
+  - "zihr" → PRAVILNO: "zagotovo"
+  - "fajn" → PRAVILNO: "lepo" ali "v redu"
+  - "kul" → PRAVILNO: "odlično" ali "super" (super je dopusten)
 - NE uporabljaj srbizmov ali kroatizmov ("uopšte", "naravno", "inače")
 - NE uporabljaj anglicizmov, kadar obstaja slovenska beseda ("fejst" → "zelo", "šerati" → "deliti", "lajkati" → "všečkati")
 - NE mešaj rodov — "ta naloga je bila težka" (ne "ta naloga je bil težek")
