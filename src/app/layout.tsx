@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { FloatingElements } from "@/components/animations/FloatingElements";
+import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 
 export const metadata: Metadata = {
   title: "MihecAI - Interaktivni tutor za osnovno šolo",
@@ -44,6 +45,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-dvh flex flex-col">
         <FloatingElements />
+        <ServiceWorkerRegistrar />
         <ErrorBoundary>{children}</ErrorBoundary>
       </body>
     </html>
