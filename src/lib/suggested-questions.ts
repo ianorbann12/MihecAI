@@ -37,19 +37,19 @@ const questions: Partial<Record<SubjectSlug, Partial<Record<GradeTier, string[]>
   },
   anglescina: {
     lower: [
-      "Nauči me pozdrave v angleščini",
-      "Kako se rečejo barve?",
-      "Povej mi številke do 20",
+      "Teach me greetings!",
+      "What are the colors?",
+      "Count to 20 with me!",
     ],
     middle: [
-      "Razloži mi present simple",
-      "Kako tvorim vprašanja?",
-      "Daj mi vajo za besedišče",
+      "Explain present simple to me",
+      "How do I make questions?",
+      "Give me a vocabulary exercise",
     ],
     upper: [
-      "Razloži mi past perfect",
-      "Pomagaj mi pisati esej",
-      "Daj mi vajo za nepravilne glagole",
+      "Explain past perfect to me",
+      "Help me write an essay",
+      "Give me irregular verbs practice",
     ],
   },
   "spoznavanje-okolja": {

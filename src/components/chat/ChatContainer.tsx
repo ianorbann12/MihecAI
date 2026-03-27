@@ -78,16 +78,32 @@ export function ChatContainer({
               <Mascot size="lg" />
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-800 mb-2">
-              Živijo! Sem {TUTOR_NAME}! 👋
+              {subject === "anglescina" ? `Hi! I'm ${TUTOR_NAME}! 👋` : `Živijo! Sem ${TUTOR_NAME}! 👋`}
             </h2>
             <p className="text-gray-500 mb-8 max-w-md text-base sm:text-lg">
-              {mode === "vaje" && topicName ? (
+              {mode === "vaje" && topicName && subject === "anglescina" ? (
+                <>
+                  Let&apos;s practice{" "}
+                  <span className="font-bold" style={{ color: subjectConfig.color === "green" ? "#16a34a" : "#6366f1" }}>
+                    {topicName.toLowerCase()}
+                  </span>
+                  ! Say &quot;start&quot; or try an exercise! ✏️
+                </>
+              ) : mode === "vaje" && topicName ? (
                 <>
                   Pripravljam vaje za{" "}
                   <span className="font-bold" style={{ color: subjectConfig.color === "green" ? "#16a34a" : "#6366f1" }}>
                     {topicName.toLowerCase()}
                   </span>
                   . Reši nalogo ali reci &quot;začni&quot;! ✏️
+                </>
+              ) : mode === "razlaga" && topicName && subject === "anglescina" ? (
+                <>
+                  I&apos;ll explain{" "}
+                  <span className="font-bold" style={{ color: subjectConfig.color === "green" ? "#16a34a" : "#6366f1" }}>
+                    {topicName.toLowerCase()}
+                  </span>
+                  . Ask me anything! 📖
                 </>
               ) : mode === "razlaga" && topicName ? (
                 <>
@@ -97,6 +113,14 @@ export function ChatContainer({
                   </span>
                   . Vprašaj me karkoli! 📖
                 </>
+              ) : topicName && subject === "anglescina" ? (
+                <>
+                  Today we&apos;re learning{" "}
+                  <span className="font-bold" style={{ color: subjectConfig.color === "green" ? "#16a34a" : "#6366f1" }}>
+                    {topicName.toLowerCase()}
+                  </span>
+                  . Ask me anything! 🌟
+                </>
               ) : topicName ? (
                 <>
                   Danes se učiva{" "}
@@ -104,6 +128,14 @@ export function ChatContainer({
                     {topicName.toLowerCase()}
                   </span>
                   . Vprašaj me karkoli! 🌟
+                </>
+              ) : subject === "anglescina" ? (
+                <>
+                  Your friendly helper for{" "}
+                  <span className="font-bold" style={{ color: subjectConfig.color === "green" ? "#16a34a" : "#6366f1" }}>
+                    English
+                  </span>
+                  . Ask me anything! 🌟
                 </>
               ) : (
                 <>

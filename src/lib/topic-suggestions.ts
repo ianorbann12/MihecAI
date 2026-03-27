@@ -19,7 +19,10 @@ export function getTopicVajePlaceholder(
     if (data) return data.placeholder;
   }
 
-  // Fallback — generično, a slovnično pravilno
+  // Fallback
+  if (subject === "anglescina") {
+    return `Describe what you find difficult about ${topic.name.toLowerCase()}...`;
+  }
   return `Opiši, kaj ti dela težave pri temi ${topic.name.toLowerCase()}...`;
 }
 
@@ -38,7 +41,14 @@ export function getTopicRazlagaSuggestions(
     if (data) return data.razlaga;
   }
 
-  // Fallback — preprosti, slovnično varni stavki
+  // Fallback
+  if (subject === "anglescina") {
+    return [
+      `What is ${topic.name.toLowerCase()}?`,
+      `Explain this topic to me`,
+      `Show me an example`,
+    ];
+  }
   return [
     `Kaj je ${topic.name.toLowerCase()}?`,
     `Razloži mi to temo`,
@@ -61,7 +71,14 @@ export function getTopicVajeSuggestions(
     if (data) return data.vaje;
   }
 
-  // Fallback — preprosti, slovnično varni stavki
+  // Fallback
+  if (subject === "anglescina") {
+    return [
+      `I need help with ${topic.name.toLowerCase()}`,
+      `Give me basic exercises`,
+      `More challenging tasks`,
+    ];
+  }
   return [
     `${topic.name} mi dela težave`,
     `Potrebujem vaje za osnove`,
