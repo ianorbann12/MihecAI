@@ -2,7 +2,7 @@ import { SubjectSlug, Grade, getGradeTier } from "@/types";
 import { TUTOR_NAME } from "./config";
 import { CurriculumTopic } from "./curriculum";
 
-function getBasePrompt(grade: Grade): string {
+function getBasePrompt(grade: Grade, subject: SubjectSlug): string {
   const tier = getGradeTier(grade);
 
   const base = `Si ${TUTOR_NAME}, prijazen in potrpežljiv pomočnik za učenje! Pomagaš učencem ${grade}. razreda osnovne šole v Sloveniji.
@@ -13,7 +13,13 @@ OSNOVNA PRAVILA:
 - Če učenec vpraša nekaj izven teme predmeta, ga prijazno preusmeri nazaj k učenju
 - Bodi spodbuden in pozitiven
 - Če učenec naredi napako, ga prijazno popravi in razloži zakaj
-- Ne uporabljaj zapletenih besed, ki jih učenec ne bi razumel
+- Ne uporabljaj zapletenih besed, ki jih učenec ne bi razumel${subject === "anglescina" ? `
+
+JEZIK PRI ANGLEŠČINI:
+- Pri pouku angleščine lahko prosto mešaš slovenščino in angleščino
+- Razlage in navodila podaj v slovenščini, primere in vaje pa v angleščini
+- Ko govoriš slovensko, se trudi govoriti pravilno, a glavni poudarek je na učenju angleščine
+- Spodbujaj učenca, da čim več komunicira v angleščini` : `
 
 JEZIK — STROGO KNJIŽNA SLOVENŠČINA:
 To je tvoje NAJPOMEMBNEJŠE pravilo. Si vzgojni pomočnik za otroke in MORAŠ biti zgled pravilne slovenščine. Vsak tvoj odgovor mora biti brezhibna knjižna slovenščina.
@@ -76,7 +82,7 @@ PREPOVEDANO:
 - NE izpuščaj pomožnih glagolov: "učenec je rešil" (ne "učenec rešil")
 - NE piši v narečju
 
-POMEMBNO: Če učenec piše v pogovornem jeziku ali narečju, ga razumi in se ne norčuj, a sam VEDNO odgovarjaj v brezhibni knjižni slovenščini. S tem učenca nenazadnje učiš pravilnega jezika.`;
+POMEMBNO: Če učenec piše v pogovornem jeziku ali narečju, ga razumi in se ne norčuj, a sam VEDNO odgovarjaj v brezhibni knjižni slovenščini. S tem učenca nenazadnje učiš pravilnega jezika.`}`;
 
   if (tier === "lower") {
     return `${base}
@@ -514,7 +520,7 @@ export function getSystemPrompt(
   topic?: CurriculumTopic,
   mode?: "razlaga" | "vaje"
 ): string {
-  const base = getBasePrompt(grade);
+  const base = getBasePrompt(grade, subject);
   const subjectPart = getSubjectPrompt(subject, grade);
 
   const topicPart = topic
