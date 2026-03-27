@@ -56,7 +56,7 @@ ${topicContext}${difficultyContext}
 Generiraj TOČNO ${numQuestions} vprašanj z možnimi odgovori A, B, C, D.
 
 PRAVILA:
-- Vsa vprašanja MORAJO biti v slovenščini
+- Vsa vprašanja, odgovori in razlage MORAJO biti v BREZHIBNI KNJIŽNI SLOVENŠČINI — pravilne sklanjatve, spregatve, šumniki (č, š, ž), slovenska abeceda, brez pogovornega jezika, srbizmov ali anglicizmov
 - Vprašanja morajo biti primerna za ${grade}. razred (${tier === "lower" ? "6-8 let, zelo preprosta" : tier === "middle" ? "9-11 let, zmerno zahtevna" : "12-15 let, zahtevna"})
 - Vprašanja naj pokrivajo različne vidike teme
 - Napačni odgovori (distraktorji) morajo biti verjetni — ne smejo biti očitno napačni
