@@ -6,9 +6,67 @@
 
 body {
   font-family: "Nunito", sans-serif;
-  background: linear-gradient(135deg, #f0f4ff 0%, #fdf2f8 50%, #eff6ff 100%);
+  background: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 35%, #dbeafe 65%, #ede9fe 100%);
   min-height: 100dvh;
   -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Floating decorative background shapes */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-image:
+    radial-gradient(circle 18px at 8% 15%, rgba(251, 191, 36, 0.25) 0%, transparent 100%),
+    radial-gradient(circle 14px at 92% 10%, rgba(244, 114, 182, 0.25) 0%, transparent 100%),
+    radial-gradient(circle 20px at 75% 85%, rgba(129, 140, 248, 0.2) 0%, transparent 100%),
+    radial-gradient(circle 12px at 15% 80%, rgba(52, 211, 153, 0.22) 0%, transparent 100%),
+    radial-gradient(circle 16px at 50% 5%, rgba(251, 146, 60, 0.2) 0%, transparent 100%),
+    radial-gradient(circle 10px at 30% 50%, rgba(244, 114, 182, 0.18) 0%, transparent 100%),
+    radial-gradient(circle 22px at 85% 45%, rgba(251, 191, 36, 0.18) 0%, transparent 100%),
+    radial-gradient(circle 8px at 60% 35%, rgba(52, 211, 153, 0.2) 0%, transparent 100%);
+  animation: bg-drift 20s ease-in-out infinite alternate;
+}
+
+body::after {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-image:
+    radial-gradient(circle 15px at 20% 30%, rgba(129, 140, 248, 0.2) 0%, transparent 100%),
+    radial-gradient(circle 12px at 70% 20%, rgba(52, 211, 153, 0.2) 0%, transparent 100%),
+    radial-gradient(circle 18px at 40% 75%, rgba(251, 191, 36, 0.2) 0%, transparent 100%),
+    radial-gradient(circle 10px at 88% 65%, rgba(244, 114, 182, 0.22) 0%, transparent 100%),
+    radial-gradient(circle 14px at 55% 55%, rgba(129, 140, 248, 0.15) 0%, transparent 100%),
+    radial-gradient(circle 20px at 5% 50%, rgba(251, 146, 60, 0.18) 0%, transparent 100%);
+  animation: bg-drift-reverse 25s ease-in-out infinite alternate;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes bg-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(15px, 10px) scale(1.03); }
+}
+
+@keyframes bg-drift-reverse {
+  0% { transform: translate(0, 0) scale(1.02); }
+  100% { transform: translate(-12px, 8px) scale(1); }
 }
 
 .safe-bottom {
@@ -82,6 +140,21 @@ input, textarea, select {
   50% { box-shadow: 0 0 0 12px rgba(99, 102, 241, 0); }
 }
 
+@keyframes float-element {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-12px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(-15px) rotate(4deg);
+  }
+}
+
 .animate-wiggle { animation: wiggle 0.4s ease-in-out; }
 .animate-float { animation: float 3s ease-in-out infinite; }
 .animate-pop { animation: pop 0.2s ease-out; }
@@ -100,6 +173,11 @@ input, textarea, select {
   .animate-sparkle,
   .animate-bounce-in,
   .animate-pulse-glow {
+    animation: none !important;
+  }
+  body::before,
+  body::after,
+  .floating-elements span {
     animation: none !important;
   }
 }
