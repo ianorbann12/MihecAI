@@ -44,7 +44,7 @@ export default async function ModeSelectionPage({
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-8 sm:py-12 overflow-y-auto">
         <ModeSelector
           basePath={basePath}
-          topic={topic}
+          topic={topic ?? null}
           subjectGradient={subjectConfig.gradient}
         />
       </main>
