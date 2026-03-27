@@ -60,6 +60,7 @@ PRAVILA:
 - Vprašanja morajo biti primerna za ${grade}. razred (${tier === "lower" ? "6-8 let, zelo preprosta" : tier === "middle" ? "9-11 let, zmerno zahtevna" : "12-15 let, zahtevna"})
 - Vprašanja naj pokrivajo različne vidike teme
 - Napačni odgovori (distraktorji) morajo biti verjetni — ne smejo biti očitno napačni
+- NUJNO: Pravilen odgovor NE SME biti vedno najdaljši ali najkrajši. Vsi odgovori (A, B, C, D) morajo biti PODOBNE DOLŽINE. Naključno razporedi pravilen odgovor med vse možnosti.
 - Razlaga pravilnega odgovora naj bo kratka (1-2 stavka)
 - Stopnjuj zahtevnost: prva vprašanja lažja, zadnja težja
 ${tier === "lower" ? "- Uporabljaj preproste besede in kratke stavke\n- Dodaj emoji v vprašanja kjer je smiselno" : ""}
