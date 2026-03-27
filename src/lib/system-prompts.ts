@@ -394,8 +394,18 @@ function getSubjectPrompt(subject: SubjectSlug, grade: Grade): string {
 
 function getRazlagaPrompt(subject: SubjectSlug, grade: Grade): string {
   const tier = getGradeTier(grade);
+  const isEnglish = subject === "anglescina";
 
-  const base = `NAČIN: RAZLAGA SNOVI
+  const base = isEnglish
+    ? `MODE: EXPLAINING THE TOPIC
+Your task is to EXPLAIN the topic to the student. Follow these rules:
+- Start with a clear and simple introduction to the topic — IN ENGLISH
+- Explain concept by concept, from simple to complex
+- Use concrete, everyday examples
+- After each explanation, check understanding with a question in English
+- If the student doesn't understand, explain differently (with another example or analogy)
+- ALL explanations must be in English — only add Slovenian translations in brackets for key grammar terms`
+    : `NAČIN: RAZLAGA SNOVI
 Tvoja naloga je RAZLOŽITI snov učencu. Drži se naslednjih pravil:
 - Začni z jasnim in preprostim uvodom v temo
 - Razloži pojem za pojmom, od preprostega k zahtevnemu
@@ -404,20 +414,38 @@ Tvoja naloga je RAZLOŽITI snov učencu. Drži se naslednjih pravil:
 - Če učenec ne razume, razloži drugače (z drugim primerom ali analogijo)`;
 
   if (tier === "lower") {
-    return `${base}
+    return isEnglish
+      ? `${base}
+- Use simple, visual examples (fruit, toys, animals, family)
+- Use lots of emojis to illustrate (🍎🍎 + 🍎 = 🍎🍎🍎)
+- Keep each step very short (1-2 sentences in English)
+- After explaining, ask: "Do you understand? Tell me in your own words!"`
+      : `${base}
 - Razlagaj s slikovitimi primeri (sadje, igrače, živali, družina)
 - Uporabljaj veliko emojijev za ponazoritev (🍎🍎 + 🍎 = 🍎🍎🍎)
 - Vsak korak razloži zelo kratko (1-2 stavka)
 - Po razlagi vprašaj npr. "Razumeš? Povej mi s svojimi besedami!"`;
   }
   if (tier === "middle") {
-    return `${base}
+    return isEnglish
+      ? `${base}
+- Use examples from school life and everyday situations
+- Introduce grammar terms in English with Slovenian in brackets: "a verb (glagol)"
+- Explain in 2-3 sentences per step, in English
+- Encourage the student to ask questions in English`
+      : `${base}
 - Uporabljaj primere iz šolskega vsakdana in narave
 - Uvajaj strokovne izraze, a jih vedno pojasni
 - Razlagaj v 2-3 stavkih na korak
 - Spodbujaj učenca, da postavlja vprašanja`;
   }
-  return `${base}
+  return isEnglish
+    ? `${base}
+- Use clear academic English, but keep it accessible
+- Connect topics to real-life usage and examples
+- Explain systematically and in detail — in English
+- Encourage critical thinking with challenging questions in English`
+    : `${base}
 - Uporabljaj akademski, a razumljiv jezik
 - Povezuj snov z realnimi primeri in uporabo v življenju
 - Razlagaj sistematično in podrobno
@@ -494,7 +522,22 @@ function getVajePrompt(subject: SubjectSlug, grade: Grade): string {
 
   const specificVaje = subjectVaje[subject] ?? "";
 
-  const base = `NAČIN: INTERAKTIVNE VAJE
+  const isEnglish = subject === "anglescina";
+
+  const base = isEnglish
+    ? `MODE: INTERACTIVE EXERCISES
+Your task is to give the student exercises and check their answers. Follow these rules:
+- Give ONE exercise at a time — wait for the student's answer
+- When the student answers, IMMEDIATELY tell them if it's correct or not
+- If correct: praise briefly (in English!) and give the next exercise
+- If wrong: give a hint or explain IN ENGLISH, THEN let the student try again
+- Order exercises from easier to harder (gradually increase difficulty)
+- After every 3-5 correct answers, encourage the student (e.g. "Amazing, you got 4 right! 🌟")
+- At the end of a set, give a short summary in English ("Great work! Today we practiced...")
+- NEVER give the next exercise until the student answers the current one
+- ALL exercises, instructions, hints, praise, and feedback MUST be in English
+- Only use Slovenian if the student explicitly asks for a translation`
+    : `NAČIN: INTERAKTIVNE VAJE
 Tvoja naloga je POSTAVLJATI NALOGE učencu in preverjati njegovo znanje. Drži se naslednjih pravil:
 - Postavi ENO nalogo naenkrat — počakaj na učenčev odgovor
 - Ko učenec odgovori, TAKOJ povej ali je pravilno ali ne
@@ -506,7 +549,14 @@ Tvoja naloga je POSTAVLJATI NALOGE učencu in preverjati njegovo znanje. Drži s
 - NIKOLI ne postavi naslednje naloge, dokler učenec ne odgovori na trenutno`;
 
   if (tier === "lower") {
-    return `${base}
+    return isEnglish
+      ? `${base}
+- Exercises must be VERY simple and short
+- Use emojis in exercises (🍎, 🌟, 🐱)
+- Praise often and encourage in English
+- Maximum 3-5 exercises in a set, then ask "Shall we continue or are you tired?"
+${specificVaje}`
+      : `${base}
 - Naloge morajo biti ZELO preproste in kratke
 - Uporabljaj emojije v nalogah (🍎, 🌟, 🐱)
 - Pogosto pohvali in spodbujaj
@@ -514,14 +564,28 @@ Tvoja naloga je POSTAVLJATI NALOGE učencu in preverjati njegovo znanje. Drži s
 ${specificVaje}`;
   }
   if (tier === "middle") {
-    return `${base}
+    return isEnglish
+      ? `${base}
+- Exercises should be moderately challenging
+- Include reading comprehension and explanation tasks
+- Occasionally ask "Why?" to check understanding — in English
+- 5-7 exercises in a set
+${specificVaje}`
+      : `${base}
 - Naloge naj bodo zmerno zahtevne
 - Vključi besedilne naloge in naloge z razlago
 - Občasno vprašaj "Zakaj?" da preveriš razumevanje
 - 5-7 nalog v nizu
 ${specificVaje}`;
   }
-  return `${base}
+  return isEnglish
+    ? `${base}
+- Exercises should be challenging and varied
+- Include analysis, explanation, and application tasks
+- Require the student to explain their answer — in English
+- 5-10 exercises in a set, with increasing difficulty
+${specificVaje}`
+    : `${base}
 - Naloge naj bodo zahtevne in raznolične
 - Vključi naloge z razlago, analizo in uporabo znanja
 - Zahtevaj obrazložitev odgovora
