@@ -45,12 +45,20 @@ export async function POST(req: Request) {
     mode
   );
 
-  const result = streamText({
-    model: litellm.chatModel(getModel()),
-    system: systemPrompt,
-    messages: convertToCoreMessages(messages),
-    maxTokens: MAX_TOKENS,
-  });
+  try {
+    const result = streamText({
+      model: litellm.chatModel(getModel()),
+      system: systemPrompt,
+      messages: convertToCoreMessages(messages),
+      maxTokens: MAX_TOKENS,
+    });
 
-  return result.toDataStreamResponse();
+    return result.toDataStreamResponse();
+  } catch (err) {
+    console.error("Chat LLM error:", err);
+    return Response.json(
+      { error: "Napaka pri klicu AI modela.", detail: String(err) },
+      { status: 502 }
+    );
+  }
 }
