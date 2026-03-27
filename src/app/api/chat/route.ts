@@ -1,7 +1,7 @@
 import { streamText, convertToCoreMessages } from "ai";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { getSystemPrompt } from "@/lib/system-prompts";
-import { MODEL, LITELLM_BASE_URL, MAX_TOKENS } from "@/lib/config";
+import { getModel, LITELLM_BASE_URL, MAX_TOKENS } from "@/lib/config";
 import { SubjectSlug, Grade } from "@/types";
 import { getTopic } from "@/lib/curriculum";
 import { rateLimit, getRateLimitKey } from "@/lib/rate-limit";
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
   );
 
   const result = streamText({
-    model: litellm.chatModel(MODEL),
+    model: litellm.chatModel(getModel()),
     system: systemPrompt,
     messages: convertToCoreMessages(messages),
     maxTokens: MAX_TOKENS,

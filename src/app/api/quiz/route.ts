@@ -1,6 +1,6 @@
 import { generateText } from "ai";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-import { MODEL, LITELLM_BASE_URL } from "@/lib/config";
+import { getModel, LITELLM_BASE_URL } from "@/lib/config";
 import { SubjectSlug, Grade, getGradeTier } from "@/types";
 import { getTopic } from "@/lib/curriculum";
 import { TUTOR_NAME } from "@/lib/config";
@@ -87,7 +87,7 @@ Odgovori IZKLJUČNO z veljavnim JSON objektom v naslednji obliki (brez kakršneg
   let result;
   try {
     result = await generateText({
-      model: litellm.chatModel(MODEL),
+      model: litellm.chatModel(getModel()),
       prompt,
       maxTokens: 4096,
     });

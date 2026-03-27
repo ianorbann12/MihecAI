@@ -9,9 +9,10 @@ export const MODELS = {
 
 export type ModelName = keyof typeof MODELS;
 
-const activeModel = (process.env.ACTIVE_MODEL as ModelName) || "haiku";
-
-export const MODEL = MODELS[activeModel]?.id ?? MODELS.haiku.id;
+export function getModel(): string {
+  const activeModel = (process.env.ACTIVE_MODEL as ModelName) || "haiku";
+  return MODELS[activeModel]?.id ?? MODELS.haiku.id;
+}
 export const LITELLM_BASE_URL = "https://llm.505labs.ai/v1";
 export const MAX_TOKENS = 1024;
 export const APP_NAME = "MihecAI";
