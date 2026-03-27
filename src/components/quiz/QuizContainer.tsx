@@ -41,7 +41,7 @@ export function QuizContainer({
     ? getTopicVajePlaceholder(topicConfig, subject, grade)
     : "Opiši, kaj ti dela težave...";
 
-  async function handleStart(difficulty: string) {
+  async function handleStart(difficulty: string, numQuestions?: number) {
     setPhase("loading");
     try {
       const res = await fetch("/api/quiz", {
@@ -52,6 +52,7 @@ export function QuizContainer({
           grade,
           topic: topicSlug,
           difficulty,
+          numQuestions,
         }),
       });
       const data = await res.json();

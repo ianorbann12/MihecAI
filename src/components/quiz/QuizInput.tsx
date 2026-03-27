@@ -13,7 +13,7 @@ export function QuizInput({
   suggestions,
   placeholder,
 }: {
-  onStart: (difficulty: string) => void;
+  onStart: (difficulty: string, numQuestions: number) => void;
   topicName?: string;
   subjectGradient: string;
   error?: string | null;
@@ -21,6 +21,7 @@ export function QuizInput({
   placeholder: string;
 }) {
   const [input, setInput] = useState("");
+  const [numQuestions, setNumQuestions] = useState(5);
 
   return (
     <div className="w-full max-w-md mx-auto text-center px-4">
@@ -46,7 +47,7 @@ export function QuizInput({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          onStart(input.trim());
+          onStart(input.trim(), numQuestions);
         }}
         className="space-y-4"
       >
@@ -59,6 +60,29 @@ export function QuizInput({
           className="w-full rounded-2xl border-2 border-gray-200 px-5 py-4 text-base focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-300 placeholder:text-gray-400 resize-none shadow-sm"
           rows={2}
         />
+
+        <div className="flex items-center justify-center gap-3">
+          <label htmlFor="num-questions" className="text-sm font-semibold text-gray-600 whitespace-nowrap">
+            Število vprašanj:
+          </label>
+          <div className="flex items-center gap-2">
+            {[3, 5, 7, 10, 15].map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => setNumQuestions(n)}
+                className={`w-10 h-10 rounded-full text-sm font-bold transition-all ${
+                  numQuestions === n
+                    ? "text-white shadow-md scale-110"
+                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                }`}
+                style={numQuestions === n ? { background: subjectGradient } : undefined}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <div className="flex flex-col gap-3">
           <motion.button
@@ -80,7 +104,7 @@ export function QuizInput({
             key={suggestion}
             type="button"
             whileTap={{ scale: 0.95 }}
-            onClick={() => onStart(suggestion)}
+            onClick={() => onStart(suggestion, numQuestions)}
             className="px-4 py-2 rounded-full bg-gray-100 text-sm font-semibold text-gray-600 hover:bg-gray-200 transition-colors"
           >
             {suggestion}

@@ -13,6 +13,7 @@ export const quizRequestSchema = z.object({
   grade: z.number().int().min(1).max(9),
   topic: z.string().max(100).optional(),
   difficulty: z.string().max(500).optional(),
+  numQuestions: z.number().int().min(3).max(15).optional(),
 });
 
 const quizOptionSchema = z.object({

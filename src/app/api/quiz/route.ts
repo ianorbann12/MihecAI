@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     return Response.json({ error: "Neveljavna zahteva." }, { status: 400 });
   }
 
-  const { subject, grade, topic: topicSlug, difficulty } = body;
+  const { subject, grade, topic: topicSlug, difficulty, numQuestions: requestedNum } = body;
 
   const topicConfig =
     topicSlug && topicSlug !== "prosto"
@@ -39,7 +39,8 @@ export async function POST(req: Request) {
       : undefined;
 
   const tier = getGradeTier(grade as Grade);
-  const numQuestions = tier === "lower" ? 5 : tier === "middle" ? 7 : 8;
+  const defaultNum = tier === "lower" ? 5 : tier === "middle" ? 7 : 8;
+  const numQuestions = requestedNum ?? defaultNum;
 
   const topicContext = topicConfig
     ? `Tema: "${topicConfig.name}" — ${topicConfig.description}.`
@@ -59,6 +60,7 @@ PRAVILA:
 - Vsa vprašanja, odgovori in razlage MORAJO biti v BREZHIBNI KNJIŽNI SLOVENŠČINI — pravilne sklanjatve, spregatve, šumniki (č, š, ž), slovenska abeceda, brez pogovornega jezika, srbizmov ali anglicizmov
 - Vprašanja morajo biti primerna za ${grade}. razred (${tier === "lower" ? "6-8 let, zelo preprosta" : tier === "middle" ? "9-11 let, zmerno zahtevna" : "12-15 let, zahtevna"})
 - Vprašanja naj pokrivajo različne vidike teme
+- NUJNO: Vsako vprašanje MORA biti EDINSTVENO in DRUGAČNO od vseh ostalih. NE ponavljaj istih vprašanj, istih konceptov ali istih formulacij. Vsako vprašanje naj preverja DRUG vidik ali DRUGO znanje znotraj teme.
 - Napačni odgovori (distraktorji) morajo biti verjetni — ne smejo biti očitno napačni
 - NUJNO: Pravilen odgovor NE SME biti vedno najdaljši ali najkrajši. Vsi odgovori (A, B, C, D) morajo biti PODOBNE DOLŽINE. Naključno razporedi pravilen odgovor med vse možnosti.
 - Razlaga pravilnega odgovora naj bo kratka (1-2 stavka)
