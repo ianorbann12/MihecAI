@@ -21,7 +21,7 @@ export function QuizInput({
   placeholder: string;
 }) {
   const [input, setInput] = useState("");
-  const [numQuestions, setNumQuestions] = useState(5);
+  const [numQuestions, setNumQuestions] = useState(3);
 
   return (
     <div className="w-full max-w-md mx-auto text-center px-4">
