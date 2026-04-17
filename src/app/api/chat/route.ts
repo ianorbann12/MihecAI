@@ -55,9 +55,11 @@ export async function POST(req: Request) {
 
     return result.toDataStreamResponse();
   } catch (err) {
-    console.error("Chat LLM error:", err);
+    if (process.env.NODE_ENV !== "production") {
+      console.error("Chat LLM error:", err);
+    }
     return Response.json(
-      { error: "Napaka pri klicu AI modela.", detail: String(err) },
+      { error: "Napaka pri klicu AI modela." },
       { status: 502 }
     );
   }

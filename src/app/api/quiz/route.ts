@@ -5,7 +5,7 @@ import { SubjectSlug, Grade, getGradeTier } from "@/types";
 import { getTopic } from "@/lib/curriculum";
 import { TUTOR_NAME } from "@/lib/config";
 import { rateLimit, getRateLimitKey } from "@/lib/rate-limit";
-import { quizRequestSchema } from "@/lib/validate";
+import { quizRequestSchema, sanitizePromptInput } from "@/lib/validate";
 
 const litellm = createOpenAICompatible({
   name: "litellm",
@@ -52,10 +52,11 @@ export async function POST(req: Request) {
       ? `Subject: English.`
       : `Predmet: ${subject}.`;
 
-  const difficultyContext = difficulty
+  const safeDifficulty = difficulty ? sanitizePromptInput(difficulty) : "";
+  const difficultyContext = safeDifficulty
     ? isEnglish
-      ? `\nThe student says they struggle with: "${difficulty}". Adapt the questions to EXACTLY what the student finds difficult.`
-      : `\nUčenec pravi, da mu ne gre: "${difficulty}". Prilagodi vprašanja TOČNO temu, kar učencu dela težave.`
+      ? `\nThe student says they struggle with: '${safeDifficulty}'. Adapt the questions to EXACTLY what the student finds difficult.`
+      : `\nUčenec pravi, da mu ne gre: '${safeDifficulty}'. Prilagodi vprašanja TOČNO temu, kar učencu dela težave.`
     : "";
 
   const ageHint = tier === "lower" ? "age 6-8, very simple" : tier === "middle" ? "age 9-11, moderate" : "age 12-15, challenging";
@@ -81,7 +82,9 @@ Odgovori SAMO z veljavnim JSON: {"questions":[{"question":"...","options":[{"lab
     });
     return result.toTextStreamResponse();
   } catch (err) {
-    console.error("Quiz LLM error:", err);
+    if (process.env.NODE_ENV !== "production") {
+      console.error("Quiz LLM error:", err);
+    }
     return Response.json(
       { error: "Napaka pri klicu AI modela. Poskusi znova." },
       { status: 502 }

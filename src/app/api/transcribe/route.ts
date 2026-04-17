@@ -19,10 +19,25 @@ export async function POST(req: Request) {
   }
 
   const formData = await req.formData();
-  const audio = formData.get("audio") as File;
-  if (!audio || audio.size < 1000) {
+  const audio = formData.get("audio");
+  if (!(audio instanceof File) || audio.size < 1000) {
     return NextResponse.json(
       { error: "Audio posnetek je prekratek." },
+      { status: 400 }
+    );
+  }
+
+  const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
+  if (audio.size > MAX_AUDIO_BYTES) {
+    return NextResponse.json(
+      { error: "Audio posnetek je prevelik." },
+      { status: 413 }
+    );
+  }
+
+  if (!audio.type.startsWith("audio/")) {
+    return NextResponse.json(
+      { error: "Neveljavna vrsta datoteke." },
       { status: 400 }
     );
   }
@@ -44,7 +59,9 @@ export async function POST(req: Request) {
     );
 
     if (!res.ok) {
-      console.error("Groq transcribe error:", res.status, await res.text());
+      if (process.env.NODE_ENV !== "production") {
+        console.error("Groq transcribe error:", res.status, await res.text());
+      }
       return NextResponse.json(
         { error: "Prepis govora ni uspel." },
         { status: 502 }
@@ -54,7 +71,9 @@ export async function POST(req: Request) {
     const data = await res.json();
     return NextResponse.json({ text: data.text });
   } catch (err) {
-    console.error("Transcribe fetch error:", err);
+    if (process.env.NODE_ENV !== "production") {
+      console.error("Transcribe fetch error:", err);
+    }
     return NextResponse.json(
       { error: "Napaka pri prepisu govora." },
       { status: 500 }
